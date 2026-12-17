@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sito di test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"><img src="logo.png" alt="Sunprime" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'SUNPRIME'}))"></a>
+    <h1>Sito di test</h1>
+    <p>Pagina di prova pubblicata con GitHub Pages</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Funziona!</h2>
+      <p>Se vedi questa pagina, la pubblicazione su GitHub Pages è andata a buon fine.</p>
+      <p class="muted">Pagina caricata il <span id="data"></span></p>
+    </section>
+
+    <section class="grid">
+      <a class="card link" href="comandi-linux.html">
+        <h3>🐧 Comandi Linux</h3>
+        <p>Tabella dei comandi base con ricerca istantanea.</p>
+      </a>
+      <a class="card link" href="schedulatore.html">
+        <h3>⏰ Schedulatore</h3>
+        <p>Scegli quando far partire uno script e ottieni la riga pronta.</p>
+      </a>
+    </section>
+  </main>
+
+  <footer>Test · GitHub Pages</footer>
+
+  <script>
+    document.getElementById("data").textContent =
+      new Date().toLocaleString("it-IT");
+  </script>
+</body>
+</html>

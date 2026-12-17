@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comandi Linux</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"><img src="logo.png" alt="Sunprime" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'SUNPRIME'}))"></a>
+    <h1>🐧 Comandi Linux</h1>
+    <p><a href="index.html">← Torna alla home</a></p>
+  </header>
+
+  <main>
+    <section class="card">
+      <input type="search" id="cerca" placeholder="Cerca un comando o una descrizione…">
+      <table>
+        <thead><tr><th>Comando</th><th>Descrizione</th><th>Categoria</th></tr></thead>
+        <tbody id="tabella"></tbody>
+      </table>
+      <p class="muted" id="conteggio"></p>
+    </section>
+  </main>
+
+  <footer>Test · GitHub Pages</footer>
+
+  <script>
+    const comandi = [
+      ["pwd", "Mostra la cartella corrente", "Navigazione"],
+      ["ls -la", "Elenca i file, anche quelli nascosti", "Navigazione"],
+      ["cd cartella", "Entra in una cartella", "Navigazione"],
+      ["mkdir -p a/b", "Crea una cartella (e le cartelle intermedie)", "File"],
+      ["cp -r src dst", "Copia file o cartelle", "File"],
+      ["mv a b", "Sposta o rinomina", "File"],
+      ["rm -r cartella", "Elimina (senza cestino!)", "File"],
+      ["cat file", "Mostra il contenuto di un file", "Lettura"],
+      ["less file", "Legge un file pagina per pagina", "Lettura"],
+      ["tail -f file.log", "Segue un log in tempo reale", "Lettura"],
+      ["grep -ri testo .", "Cerca un testo nei file", "Ricerca"],
+      ["find . -name '*.csv'", "Cerca file per nome", "Ricerca"],
+      ["chmod +x script.sh", "Rende eseguibile uno script", "Permessi"],
+      ["sudo comando", "Esegue come amministratore", "Permessi"],
+      ["ps aux", "Elenca i processi attivi", "Sistema"],
+      ["top", "Monitor processi in tempo reale", "Sistema"],
+      ["df -h", "Spazio libero sui dischi", "Sistema"],
+      ["free -h", "Uso della RAM", "Sistema"],
+      ["ssh utente@server", "Collegamento remoto", "Rete"],
+      ["scp file utente@server:/dir", "Copia un file su un server", "Rete"],
+      ["crontab -e", "Modifica le attività pianificate", "Pianificazione"],
+      ["tar -czvf a.tar.gz dir", "Crea un archivio compresso", "Archivi"]
+    ];
+
+    const tbody = document.getElementById("tabella");
+    const conteggio = document.getElementById("conteggio");
+
+    function mostra(filtro = "") {
+      const f = filtro.toLowerCase();
+      const righe = comandi.filter(c => c.join(" ").toLowerCase().includes(f));
+      tbody.innerHTML = righe.map(([cmd, desc, cat]) =>
+        `<tr><td><code>${cmd}</code></td><td>${desc}</td><td>${cat}</td></tr>`
+      ).join("");
+      conteggio.textContent = `${righe.length} comandi su ${comandi.length}`;
+    }
+
+    document.getElementById("cerca").addEventListener("input", e => mostra(e.target.value));
+    mostra();
+  </script>
+</body>
+</html>
