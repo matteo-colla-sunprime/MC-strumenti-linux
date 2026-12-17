@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedulatore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"><img src="logo.png" alt="Sunprime" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'SUNPRIME'}))"></a>
+    <h1>⏰ Schedulatore</h1>
+    <p><a href="index.html">← Torna alla home</a></p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="form-grid">
+        <label>Quando
+          <select id="frequenza">
+            <option value="giorno">Ogni giorno</option>
+            <option value="feriali">Dal lunedì al venerdì</option>
+            <option value="settimana">Una volta a settimana</option>
+            <option value="mese">Una volta al mese</option>
+            <option value="ore">Ogni ora</option>
+            <option value="minuti">Ogni tot minuti</option>
+          </select>
+        </label>
+        <label id="campo-orario">Alle ore
+          <input type="time" id="orario" value="08:00">
+        </label>
+        <label id="campo-giorno-sett">Giorno
+          <select id="giorno-sett">
+            <option value="1">lunedì</option><option value="2">martedì</option>
+            <option value="3">mercoledì</option><option value="4">giovedì</option>
+            <option value="5">venerdì</option><option value="6">sabato</option>
+            <option value="0">domenica</option>
+          </select>
+        </label>
+        <label id="campo-giorno-mese">Giorno del mese
+          <input type="number" id="giorno-mese" min="1" max="28" value="1">
+        </label>
+        <label id="campo-minuti">Ogni
+          <select id="minuti">
+            <option>5</option><option>10</option><option selected>15</option><option>30</option>
+          </select>
+        </label>
+      </div>
+      <label style="display:block;margin-top:1rem">Script da eseguire
+        <input id="script" style="width:100%" value="/home/utente/script.sh">
+      </label>
+    </section>
+
+    <section class="card">
+      <p id="descrizione"><strong></strong></p>
+      <div class="output" id="riga"></div>
+      <p class="muted">Incolla la riga nel file che si apre con <code>crontab -e</code>.</p>
+      <button id="copia">📋 Copia</button>
+    </section>
+  </main>
+
+  <footer>Test · GitHub Pages</footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const campi = {
+      giorno:    ["campo-orario"],
+      feriali:   ["campo-orario"],
+      settimana: ["campo-orario", "campo-giorno-sett"],
+      mese:      ["campo-orario", "campo-giorno-mese"],
+      ore:       [],
+      minuti:    ["campo-minuti"]
+    };
+
+    function aggiorna() {
+      const f = $("frequenza").value;
+      ["campo-orario", "campo-giorno-sett", "campo-giorno-mese", "campo-minuti"]
+        .forEach(id => $(id).style.display = campi[f].includes(id) ? "" : "none");
+
+      const [h, m] = $("orario").value.split(":").map(Number);
+      const ora = $("orario").value;
+      const gs = $("giorno-sett");
+      let cron, frase;
+
+      switch (f) {
+        case "giorno":    cron = `${m} ${h} * * *`;   frase = `Ogni giorno alle ${ora}`; break;
+        case "feriali":   cron = `${m} ${h} * * 1-5`; frase = `Dal lunedì al venerdì alle ${ora}`; break;
+        case "settimana": cron = `${m} ${h} * * ${gs.value}`;
+                          frase = `Ogni ${gs.selectedOptions[0].text} alle ${ora}`; break;
+        case "mese":      cron = `${m} ${h} ${$("giorno-mese").value} * *`;
+                          frase = `Il giorno ${$("giorno-mese").value} di ogni mese alle ${ora}`; break;
+        case "ore":       cron = `0 * * * *`;          frase = `Ogni ora, allo scoccare dell'ora`; break;
+        case "minuti":    cron = `*/${$("minuti").value} * * * *`;
+                          frase = `Ogni ${$("minuti").value} minuti`; break;
+      }
+
+      $("descrizione").firstElementChild.textContent = frase;
+      $("riga").textContent = `${cron} ${$("script").value}`;
+    }
+
+    document.querySelectorAll("select, input").forEach(e => e.addEventListener("input", aggiorna));
+    $("copia").addEventListener("click", () => {
+      navigator.clipboard.writeText($("riga").textContent);
+      $("copia").textContent = "✅ Copiato";
+      setTimeout(() => $("copia").textContent = "📋 Copia", 1500);
+    });
+    aggiorna();
+  </script>
+</body>
+</html>
